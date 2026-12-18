@@ -639,6 +639,357 @@ body.no-scroll{overflow:hidden}
 
 #wkStepper li{cursor:pointer}
 #wkStepper li.locked{opacity:.65}
+
+
+/* ==========================================
+   PREMIUM MOTION DESIGN SYSTEM
+   Clean Blue + Natural Motion
+========================================== */
+
+:root{
+  --motion-ease:cubic-bezier(0.22,1,0.36,1);
+  --motion-fast:280ms;
+  --motion-normal:420ms;
+  --motion-reveal:650ms;
+}
+
+/* General transition */
+
+.btn,
+.card,
+.acard,
+.acard-h,
+.step-dot,
+.nav-desktop a,
+.mobile-nav a,
+.input,
+.number-unit,
+.number-suffix{
+  transition:
+    transform var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-fast) var(--motion-ease),
+    background-color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease);
+}
+
+/* ==========================================
+   SELECTED GLASS SURFACES
+========================================== */
+
+/* Header already has glass effect.
+   Keep its existing design unchanged. */
+
+#formCard,
+#wkCard{
+  background:rgba(255,255,255,.96);
+  -webkit-backdrop-filter:blur(7px) saturate(1.05);
+  backdrop-filter:blur(7px) saturate(1.05);
+
+  box-shadow:
+    0 8px 28px -16px rgba(1,87,155,.20),
+    0 2px 8px rgba(15,23,42,.04);
+}
+
+/* Inputs remain solid white */
+
+.input,
+.choice-body{
+  background:#fff;
+}
+
+/* ==========================================
+   NAVIGATION UNDERLINE REVEAL
+========================================== */
+
+.nav-desktop a:not(.nav-cta){
+  position:relative;
+}
+
+.nav-desktop a:not(.nav-cta)::after{
+  content:"";
+  position:absolute;
+  left:.9rem;
+  right:.9rem;
+  bottom:.2rem;
+
+  height:2px;
+  border-radius:10px;
+
+  background:var(--emerald-700);
+
+  transform:scaleX(0);
+  transform-origin:left center;
+
+  transition:
+    transform 300ms var(--motion-ease);
+}
+
+.nav-desktop a:not(.nav-cta):hover::after,
+.nav-desktop a:not(.nav-cta).active::after{
+  transform:scaleX(1);
+}
+
+/* ==========================================
+   MAIN BUTTON MOTION
+========================================== */
+
+@media (hover:hover) and (pointer:fine){
+
+  /* Today's Amal Button */
+
+  .hero .cta-row .btn-primary:hover{
+    transform:translateY(-3px) scale(1.01);
+    background:var(--emerald-700);
+    filter:brightness(1.07);
+
+    box-shadow:
+      0 12px 25px -12px rgba(2,136,209,.65);
+  }
+
+  /* WhatsApp Help Button */
+
+  #supportWa:hover{
+    transform:translateY(-3px) scale(1.01);
+    background:var(--emerald-700);
+    filter:brightness(1.06);
+
+    box-shadow:
+      0 12px 24px -12px rgba(2,136,209,.55);
+  }
+
+  #supportWa .wa-ic{
+    transition:transform 300ms var(--motion-ease);
+  }
+
+  #supportWa:hover .wa-ic{
+    transform:translateX(3px);
+  }
+
+  /* Next Step Button */
+
+  #nextBtn:not(:disabled):hover{
+    transform:translateY(-3px) scale(1.01);
+    background:var(--emerald-700);
+    filter:brightness(1.07);
+
+    box-shadow:
+      0 10px 22px -10px rgba(2,136,209,.60);
+  }
+
+  /* Mobile menu CTA */
+
+  .mobile-nav a.m-cta:hover{
+    filter:brightness(1.07);
+    transform:translateY(-2px);
+  }
+
+  /* Other informational cards */
+
+  #guideline .card:hover,
+  #support .support-card:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+      0 14px 30px -16px rgba(1,87,155,.22);
+  }
+
+  /* Daily Amal Question Cards */
+
+  .acard-h:not([disabled]):hover{
+    background:var(--bg-soft);
+  }
+
+}
+
+/* Touch and click feedback */
+
+.btn:active:not(:disabled),
+.mobile-nav a.m-cta:active{
+  transform:scale(.98);
+  transition-duration:120ms;
+}
+
+/* ==========================================
+   DAILY AND WEEKLY STEPPER
+========================================== */
+
+.stepper li::before{
+  transition:
+    background-color 450ms var(--motion-ease);
+}
+
+.step-dot{
+  transition:
+    background-color 350ms var(--motion-ease),
+    border-color 350ms var(--motion-ease),
+    color 350ms var(--motion-ease),
+    transform 350ms var(--motion-ease),
+    box-shadow 350ms var(--motion-ease);
+}
+
+.stepper li.active .step-dot{
+  transform:scale(1.04);
+
+  box-shadow:
+    0 0 0 4px rgba(2,136,209,.10);
+}
+
+#progressText,
+#wkProgress{
+  transition:color 300ms var(--motion-ease);
+}
+
+/* ==========================================
+   FORM STEP TRANSITION
+========================================== */
+
+.step-panel.active{
+  display:block;
+  animation:premiumStepIn .38s var(--motion-ease) both;
+}
+
+@keyframes premiumStepIn{
+
+  from{
+    opacity:0;
+    transform:translateY(12px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+/* ==========================================
+   INPUT FOCUS AND VALIDATION
+========================================== */
+
+.input{
+  transition:
+    border-color 280ms var(--motion-ease),
+    box-shadow 280ms var(--motion-ease),
+    background-color 280ms var(--motion-ease);
+}
+
+.field-error:not(:empty){
+  animation:premiumErrorIn 240ms var(--motion-ease) both;
+}
+
+@keyframes premiumErrorIn{
+
+  from{
+    opacity:0;
+    transform:translateY(-4px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+/* Accordion icon */
+
+.acard .chev{
+  transition:transform 350ms var(--motion-ease);
+}
+
+/* ==========================================
+   SCROLL REVEAL
+========================================== */
+
+.motion-reveal{
+  opacity:0;
+
+  transform:translate3d(0,16px,0);
+
+  transition:
+    opacity var(--motion-reveal) var(--motion-ease),
+    transform var(--motion-reveal) var(--motion-ease);
+
+  transition-delay:var(--motion-delay,0ms);
+
+  will-change:opacity,transform;
+}
+
+.motion-reveal.is-visible{
+  opacity:1;
+
+  transform:translate3d(0,0,0);
+
+  will-change:auto;
+}
+
+/* Section heading underline */
+
+.section-head.motion-reveal h2::after{
+  transform:scaleX(.65);
+
+  transform-origin:left center;
+
+  transition:
+    transform 600ms var(--motion-ease);
+}
+
+.section-head.center.motion-reveal h2::after{
+  transform-origin:center;
+}
+
+.section-head.motion-reveal.is-visible h2::after{
+  transform:scaleX(1);
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE TOUCH FEEDBACK
+========================================== */
+
+@media(max-width:600px){
+
+  .motion-reveal{
+    transform:translate3d(0,12px,0);
+  }
+
+  .stepper li.active .step-dot{
+    transform:scale(1.03);
+  }
+
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+  html{
+    scroll-behavior:auto!important;
+  }
+
+  .motion-reveal{
+    opacity:1!important;
+    transform:none!important;
+    transition:none!important;
+  }
+
+  .step-panel.active{
+    animation:none!important;
+  }
+
+  *,
+  *::before,
+  *::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+
+}
+ 
 </style>
 <!-- CSS SECTION END -->
 </head>
@@ -2500,5 +2851,144 @@ build();showStep(0);loadInfo();
 })();
 </script>
 <!-- WEEKLY FORMS LOGIC END -->
+
+
+<!-- PREMIUM SCROLL REVEAL MOTION -->
+
+<script>
+(function(){
+
+  "use strict";
+
+  // Reduced Motion ব্যবহারকারীদের জন্য Animation বন্ধ
+  var reduceMotion =
+    window.matchMedia &&
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+  if(reduceMotion) return;
+
+
+  // প্রতিটি Section-এর আলাদা Reveal Sequence
+  var selectorGroups = [
+
+    // Hero Section
+    [
+      "#heroOrg",
+      "#heroTitle",
+      ".hero .hero-desc",
+      ".hero .cta-row",
+      ".hero .facts"
+    ],
+
+    // Daily Amal Section
+    [
+      "#registration .section-head",
+      "#formCard"
+    ],
+
+    // Weekly Amal Section
+    [
+      "#weekly .section-head",
+      "#wkCard"
+    ],
+
+    // Guideline Section
+    [
+      "#guideline .section-head",
+      "#guideline .card"
+    ],
+
+    // Support Section
+    [
+      "#support .section-head",
+      "#support .support-card"
+    ]
+
+  ];
+
+  var targets = [];
+
+
+  // DOM Element-গুলোতে Reveal Class যোগ
+  selectorGroups.forEach(function(group){
+
+    group.forEach(function(selector,index){
+
+      document.querySelectorAll(selector).forEach(function(el){
+
+        if(targets.indexOf(el) !== -1) return;
+
+        el.classList.add("motion-reveal");
+
+        el.style.setProperty(
+          "--motion-delay",
+          (index * 85) + "ms"
+        );
+
+        targets.push(el);
+
+      });
+
+    });
+
+  });
+
+
+  if(!targets.length) return;
+
+
+  // পুরোনো Browser-এ সব Content দৃশ্যমান রাখবে
+  if(!("IntersectionObserver" in window)){
+
+    targets.forEach(function(el){
+      el.classList.add("is-visible");
+    });
+
+    return;
+
+  }
+
+
+  // Scroll-triggered Animation
+  var observer = new IntersectionObserver(
+
+    function(entries){
+
+      entries.forEach(function(entry){
+
+        if(entry.isIntersecting){
+
+          entry.target.classList.add("is-visible");
+
+          // একবার Reveal হলে আবার Animate হবে না
+          observer.unobserve(entry.target);
+
+        }
+
+      });
+
+    },
+
+    {
+      threshold:0.12,
+      rootMargin:"0px 0px -40px 0px"
+    }
+
+  );
+
+
+  targets.forEach(function(el){
+
+    observer.observe(el);
+
+  });
+
+
+})();
+</script>
+
+
 </body>
 </html>
