@@ -1297,6 +1297,104 @@ body.motion-preview .section-head.motion-reveal.is-visible p{
 /* ==================================================
    EXPERIMENTAL MOTION DESIGN END
 ================================================== */
+
+ 
+/* ==================================================
+   MOTION ENHANCEMENT - SECOND LAYER
+================================================== */
+
+/* Accordion opening and closing animation */
+body.motion-preview .acard-b:not([hidden]){
+  animation:none;
+}
+
+body.motion-preview .acard-b.motion-closing[hidden]{
+  display:block!important;
+}
+
+/* Interactive Amal Cards */
+body.motion-preview .acard{
+  transition:
+    border-color 300ms var(--motion-ease),
+    box-shadow 300ms var(--motion-ease);
+}
+
+@media (hover:hover) and (pointer:fine){
+
+  body.motion-preview .acard:hover{
+    border-color:var(--emerald-100);
+    box-shadow:0 8px 20px -14px rgba(1,87,155,.35);
+  }
+
+}
+
+/* Weekly and Daily action buttons */
+body.motion-preview .form-actions .btn,
+body.motion-preview .wk-actions .btn,
+body.motion-preview .acard .nextCard{
+  transition:
+    transform 280ms var(--motion-ease),
+    box-shadow 280ms var(--motion-ease),
+    background-color 280ms var(--motion-ease),
+    border-color 280ms var(--motion-ease);
+}
+
+body.motion-preview .form-actions .btn:active:not(:disabled),
+body.motion-preview .wk-actions .btn:active:not(:disabled),
+body.motion-preview .acard .nextCard:active:not(:disabled){
+  transform:scale(.98);
+}
+
+/* Mobile menu and navigation touch feedback */
+body.motion-preview .mobile-nav a,
+body.motion-preview .menu-btn{
+  transition:
+    background-color 250ms var(--motion-ease),
+    color 250ms var(--motion-ease),
+    transform 250ms var(--motion-ease);
+}
+
+@media (hover:none) and (pointer:coarse){
+
+  body.motion-preview .mobile-nav a:active,
+  body.motion-preview .menu-btn:active{
+    transform:scale(.985);
+  }
+
+}
+
+/* Progress text change animation */
+body.motion-preview .motion-progress-change{
+  animation:motionProgressChange 320ms var(--motion-ease) both;
+}
+
+@keyframes motionProgressChange{
+  from{
+    opacity:.45;
+    transform:translateY(4px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* Form-level validation and alert reveal */
+body.motion-preview .form-alert:not([hidden]){
+  animation:motionErrorIn 280ms var(--motion-ease) both;
+}
+
+/* Maintain disabled button behaviour */
+body.motion-preview .form-actions .btn:disabled,
+body.motion-preview .wk-actions .btn:disabled,
+body.motion-preview .nextCard:disabled{
+  transform:none!important;
+  box-shadow:none!important;
+  cursor:not-allowed;
+}
+
+/* SECOND LAYER END */
+
  
 </style>
 <!-- CSS SECTION END -->
@@ -3413,6 +3511,210 @@ build();showStep(0);loadInfo();
 </script>
 
 <!-- EXPERIMENTAL MOTION REVEAL END -->
+
+ 
+<!-- EXPERIMENTAL ACCORDION AND PROGRESS MOTION START -->
+
+<script>
+(function(){
+
+  "use strict";
+
+  var body=document.body;
+
+  if(!body || !body.classList.contains("motion-preview")){
+    return;
+  }
+
+  var reducedMotion=
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if(reducedMotion){
+    return;
+  }
+
+  var duration=300;
+
+  /* --------------------------------
+     Accordion Open / Close Animation
+  --------------------------------- */
+
+  function animateAccordion(panel,isOpen){
+
+    if(panel.__motionTimer){
+      clearTimeout(panel.__motionTimer);
+    }
+
+    panel.__motionToken=(panel.__motionToken||0)+1;
+
+    var token=panel.__motionToken;
+
+    panel.style.transition=
+      "max-height "+duration+"ms cubic-bezier(0.22,1,0.36,1),"+
+      "opacity "+duration+"ms cubic-bezier(0.22,1,0.36,1)";
+
+    panel.style.overflow="hidden";
+
+    if(isOpen){
+
+      panel.classList.remove("motion-closing");
+
+      panel.style.maxHeight="0px";
+      panel.style.opacity="0";
+
+      requestAnimationFrame(function(){
+
+        if(token!==panel.__motionToken || panel.hidden){
+          return;
+        }
+
+        panel.style.maxHeight=panel.scrollHeight+"px";
+        panel.style.opacity="1";
+
+      });
+
+      panel.__motionTimer=setTimeout(function(){
+
+        if(token!==panel.__motionToken || panel.hidden){
+          return;
+        }
+
+        panel.style.maxHeight="none";
+        panel.style.opacity="";
+        panel.style.overflow="";
+        panel.style.transition="";
+
+      },duration+50);
+
+    }else{
+
+      panel.classList.add("motion-closing");
+
+      panel.style.maxHeight=panel.scrollHeight+"px";
+      panel.style.opacity="1";
+
+      /* বর্তমান উচ্চতা গণনা নিশ্চিত করা */
+      panel.offsetHeight;
+
+      requestAnimationFrame(function(){
+
+        if(token!==panel.__motionToken){
+          return;
+        }
+
+        panel.style.maxHeight="0px";
+        panel.style.opacity="0";
+
+      });
+
+      panel.__motionTimer=setTimeout(function(){
+
+        if(token!==panel.__motionToken || !panel.hidden){
+          return;
+        }
+
+        panel.classList.remove("motion-closing");
+
+        panel.style.maxHeight="";
+        panel.style.opacity="";
+        panel.style.overflow="";
+        panel.style.transition="";
+
+      },duration+50);
+
+    }
+
+  }
+
+  /* Daily ও Weekly উভয় Accordion পর্যবেক্ষণ */
+
+  var accordionObserver=new MutationObserver(function(records){
+
+    records.forEach(function(record){
+
+      var panel=record.target;
+
+      if(
+        panel.classList &&
+        panel.classList.contains("acard-b")
+      ){
+
+        animateAccordion(panel,!panel.hidden);
+
+      }
+
+    });
+
+  });
+
+  accordionObserver.observe(body,{
+    subtree:true,
+    attributes:true,
+    attributeFilter:["hidden"]
+  });
+
+
+  /* --------------------------------
+     Progress Text Change Animation
+  --------------------------------- */
+
+  function animateProgress(element){
+
+    if(element.__progressTimer){
+      clearTimeout(element.__progressTimer);
+    }
+
+    element.classList.remove("motion-progress-change");
+
+    /* Animation পুনরায় চালু করা */
+    void element.offsetWidth;
+
+    element.classList.add("motion-progress-change");
+
+    element.__progressTimer=setTimeout(function(){
+
+      element.classList.remove("motion-progress-change");
+
+    },380);
+
+  }
+
+  var progressObserver=new MutationObserver(function(){
+
+    var dailyProgress=document.getElementById("progressText");
+    var weeklyProgress=document.getElementById("wkProgress");
+
+    if(dailyProgress){
+      animateProgress(dailyProgress);
+    }
+
+    if(weeklyProgress){
+      animateProgress(weeklyProgress);
+    }
+
+  });
+
+  ["progressText","wkProgress"].forEach(function(id){
+
+    var element=document.getElementById(id);
+
+    if(element){
+
+      progressObserver.observe(element,{
+        childList:true,
+        characterData:true,
+        subtree:true
+      });
+
+    }
+
+  });
+
+})();
+</script>
+
+<!-- EXPERIMENTAL ACCORDION AND PROGRESS MOTION END -->
 
 
 </body>
