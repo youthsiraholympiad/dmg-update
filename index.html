@@ -989,6 +989,314 @@ body.no-scroll{overflow:hidden}
   }
 
 }
+
+ 
+/* ==================================================
+   EXPERIMENTAL MOTION DESIGN
+   Clean Blue + Natural Motion + Subtle Glass
+================================================== */
+
+body.motion-preview{
+  --motion-ease:cubic-bezier(0.22,1,0.36,1);
+}
+
+/* General interactive transitions */
+
+body.motion-preview .btn,
+body.motion-preview .nav-desktop a,
+body.motion-preview .input,
+body.motion-preview .acard,
+body.motion-preview .acard-h,
+body.motion-preview .acard .chev,
+body.motion-preview .step-dot,
+body.motion-preview .stepper li::before,
+body.motion-preview .progress-text{
+  transition-duration:300ms;
+  transition-timing-function:var(--motion-ease);
+}
+
+/* Selected Glassmorphism: Daily and Weekly cards */
+
+body.motion-preview #formCard,
+body.motion-preview #wkCard{
+  background:rgba(255,255,255,.90);
+  -webkit-backdrop-filter:blur(8px) saturate(1.08);
+  backdrop-filter:blur(8px) saturate(1.08);
+  box-shadow:0 12px 30px -20px rgba(1,87,155,.35);
+}
+
+/* Header already has glass effect.
+   Existing header CSS remains unchanged. */
+
+/* Navigation underline reveal */
+
+body.motion-preview .nav-desktop a:not(.nav-cta){
+  position:relative;
+}
+
+body.motion-preview .nav-desktop a:not(.nav-cta)::after{
+  content:"";
+  position:absolute;
+  left:.9rem;
+  right:.9rem;
+  bottom:.32rem;
+  height:2px;
+  border-radius:2px;
+  background:var(--emerald-700);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform 300ms var(--motion-ease);
+}
+
+body.motion-preview .nav-desktop a:not(.nav-cta):hover::after,
+body.motion-preview .nav-desktop a:not(.nav-cta).active::after{
+  transform:scaleX(1);
+}
+
+/* Main interactive buttons */
+
+body.motion-preview .hero .cta-row .btn-primary,
+body.motion-preview #supportWa,
+body.motion-preview #nextBtn,
+body.motion-preview #prevBtn,
+body.motion-preview .wk-actions .btn,
+body.motion-preview .nextCard{
+  transition:
+    transform 300ms var(--motion-ease),
+    box-shadow 300ms var(--motion-ease),
+    background-color 300ms var(--motion-ease),
+    border-color 300ms var(--motion-ease),
+    color 300ms var(--motion-ease);
+  transform-origin:center;
+}
+
+/* Desktop hover effects */
+
+@media (hover:hover) and (pointer:fine){
+
+  body.motion-preview .hero .cta-row .btn-primary:hover,
+  body.motion-preview #supportWa:hover,
+  body.motion-preview #nextBtn:hover:not(:disabled),
+  body.motion-preview #prevBtn:hover:not(:disabled),
+  body.motion-preview .wk-actions .btn:hover:not(:disabled),
+  body.motion-preview .nextCard:hover:not(:disabled){
+
+    transform:translateY(-3px) scale(1.01);
+    box-shadow:0 12px 22px -10px rgba(1,87,155,.45);
+  }
+
+  body.motion-preview .hero .cta-row .btn-primary:hover,
+  body.motion-preview #supportWa:hover,
+  body.motion-preview #nextBtn:hover:not(:disabled),
+  body.motion-preview .wk-actions .btn-primary:hover:not(:disabled){
+    background-color:var(--primary);
+  }
+
+  body.motion-preview .acard-h:not([disabled]):hover{
+    background-color:var(--bg-soft);
+  }
+
+  body.motion-preview #guideline .card:hover,
+  body.motion-preview #support .support-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 14px 30px -16px rgba(1,87,155,.25);
+  }
+
+  body.motion-preview #supportWa .wa-ic{
+    transition:transform 300ms var(--motion-ease);
+  }
+
+  body.motion-preview #supportWa:hover .wa-ic{
+    transform:translateX(3px);
+  }
+}
+
+/* Mobile touch and click feedback */
+
+body.motion-preview .hero .cta-row .btn-primary:active,
+body.motion-preview #supportWa:active,
+body.motion-preview #nextBtn:active,
+body.motion-preview #prevBtn:active,
+body.motion-preview .wk-actions .btn:active,
+body.motion-preview .nextCard:active{
+  transform:scale(.98);
+}
+
+body.motion-preview .btn:disabled,
+body.motion-preview .btn[disabled]{
+  transform:none!important;
+  box-shadow:none!important;
+  cursor:not-allowed;
+}
+
+/* Form input focus transition */
+
+body.motion-preview .input{
+  transition:
+    border-color 280ms var(--motion-ease),
+    box-shadow 280ms var(--motion-ease),
+    background-color 280ms var(--motion-ease);
+}
+
+/* Daily and Weekly step indicators */
+
+body.motion-preview .stepper li::before{
+  transition:background-color 350ms var(--motion-ease);
+}
+
+body.motion-preview .step-dot{
+  transition:
+    background-color 300ms var(--motion-ease),
+    border-color 300ms var(--motion-ease),
+    color 300ms var(--motion-ease),
+    transform 300ms var(--motion-ease);
+}
+
+body.motion-preview .stepper li.active .step-dot{
+  transform:scale(1.04);
+}
+
+/* Smooth step transition */
+
+body.motion-preview .step-panel.active{
+  animation:motionStepIn 340ms var(--motion-ease) both;
+}
+
+@keyframes motionStepIn{
+  from{
+    opacity:0;
+    transform:translateY(9px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* Validation error reveal */
+
+body.motion-preview .field-error:not(:empty){
+  animation:motionErrorIn 250ms var(--motion-ease) both;
+}
+
+@keyframes motionErrorIn{
+  from{
+    opacity:0;
+    transform:translateY(-4px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* Accordion interaction */
+
+body.motion-preview .acard{
+  transition:
+    border-color 280ms var(--motion-ease),
+    box-shadow 280ms var(--motion-ease);
+}
+
+body.motion-preview .acard .chev{
+  transition:transform 300ms var(--motion-ease);
+}
+
+body.motion-preview .acard-b:not([hidden]){
+  animation:motionAccordionIn 280ms var(--motion-ease) both;
+}
+
+@keyframes motionAccordionIn{
+  from{
+    opacity:0;
+    transform:translateY(-5px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* Section heading accent line */
+
+body.motion-preview.motion-reveal-ready
+.section-head.motion-reveal h2::after{
+  transform:scaleX(0);
+  transform-origin:left;
+}
+
+body.motion-preview.motion-reveal-ready
+.section-head.motion-reveal.is-visible h2::after{
+  animation:motionAccentIn 550ms var(--motion-ease) both;
+}
+
+@keyframes motionAccentIn{
+  from{
+    transform:scaleX(0);
+  }
+  to{
+    transform:scaleX(1);
+  }
+}
+
+/* Scrollytelling reveal */
+
+body.motion-preview.motion-reveal-ready .motion-reveal{
+  opacity:0;
+  transform:translateY(16px);
+  transition:
+    opacity 650ms var(--motion-ease),
+    transform 650ms var(--motion-ease);
+  transition-delay:var(--motion-delay,0ms);
+}
+
+body.motion-preview.motion-reveal-ready .motion-reveal.is-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Tracker heading and information reveal */
+
+body.motion-preview #formCard.motion-reveal.is-visible .form-top,
+body.motion-preview #wkCard.motion-reveal.is-visible .form-top{
+  animation:motionInnerIn 550ms var(--motion-ease) 100ms both;
+}
+
+body.motion-preview .section-head.motion-reveal.is-visible p{
+  animation:motionInnerIn 500ms var(--motion-ease) 100ms both;
+}
+
+@keyframes motionInnerIn{
+  from{
+    opacity:0;
+    transform:translateY(8px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion:reduce){
+
+  body.motion-preview.motion-reveal-ready .motion-reveal,
+  body.motion-preview.motion-reveal-ready .motion-reveal.is-visible{
+    opacity:1!important;
+    transform:none!important;
+    transition:none!important;
+  }
+
+  body.motion-preview .section-head h2::after{
+    transform:none!important;
+    animation:none!important;
+  }
+}
+
+/* ==================================================
+   EXPERIMENTAL MOTION DESIGN END
+================================================== */
  
 </style>
 <!-- CSS SECTION END -->
@@ -2988,6 +3296,123 @@ build();showStep(0);loadInfo();
 
 })();
 </script>
+
+ 
+<!-- EXPERIMENTAL MOTION REVEAL START -->
+
+<script>
+(function(){
+  "use strict";
+
+  var body=document.body;
+
+  /* Preview Mode বন্ধ থাকলে Script চলবে না */
+  if(!body || !body.classList.contains("motion-preview")){
+    return;
+  }
+
+  /* Reduced Motion চালু থাকলে Reveal বন্ধ থাকবে */
+  var reducedMotion=
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if(reducedMotion){
+    return;
+  }
+
+  /* IntersectionObserver না থাকলেও Content দৃশ্যমান থাকবে */
+  if(!("IntersectionObserver" in window)){
+    return;
+  }
+
+  /* Section অনুযায়ী Stagger Groups */
+  var groups=[
+
+    [
+      "#heroOrg",
+      "#heroTitle",
+      ".hero .hero-desc",
+      ".hero .cta-row",
+      ".hero .facts"
+    ],
+
+    [
+      "#registration .section-head",
+      "#formCard"
+    ],
+
+    [
+      "#weekly .section-head",
+      "#wkCard"
+    ],
+
+    [
+      "#guideline .section-head",
+      "#guideline .card"
+    ],
+
+    [
+      "#support .section-head",
+      "#support .support-card"
+    ]
+
+  ];
+
+  /* Scroll করলে Element Reveal হবে */
+  var observer=new IntersectionObserver(
+    function(entries){
+
+      entries.forEach(function(entry){
+
+        if(entry.isIntersecting){
+
+          entry.target.classList.add("is-visible");
+
+          /* একবার Reveal হলে পুনরায় Observe করার প্রয়োজন নেই */
+          observer.unobserve(entry.target);
+
+        }
+
+      });
+
+    },
+    {
+      threshold:0.12,
+      rootMargin:"0px 0px -35px 0px"
+    }
+  );
+
+  /* প্রতিটি Section-এর Element-এ Stagger Delay */
+  groups.forEach(function(group){
+
+    group.forEach(function(selector,index){
+
+      var element=document.querySelector(selector);
+
+      if(!element){
+        return;
+      }
+
+      element.classList.add("motion-reveal");
+
+      element.style.setProperty(
+        "--motion-delay",
+        Math.min(index*90,270)+"ms"
+      );
+
+      observer.observe(element);
+
+    });
+
+  });
+
+  /* সব Target প্রস্তুত হওয়ার পরেই Reveal CSS সক্রিয় হবে */
+  body.classList.add("motion-reveal-ready");
+
+})();
+</script>
+
+<!-- EXPERIMENTAL MOTION REVEAL END -->
 
 
 </body>
