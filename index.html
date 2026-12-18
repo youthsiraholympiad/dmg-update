@@ -1395,6 +1395,100 @@ body.motion-preview .nextCard:disabled{
 
 /* SECOND LAYER END */
 
+/* ===== GUIDELINE VIDEO CARD ===== */
+
+.guideline-video-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 22px;
+}
+
+.guideline-video-frame {
+  width: min(100%, 280px);
+  aspect-ratio: 9 / 16;
+  margin: 0 auto;
+  overflow: hidden;
+
+  background: #071d2b;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+
+  box-shadow:
+    0 14px 32px -18px rgba(1, 87, 155, .45);
+}
+
+.guideline-video-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.guideline-video-copy {
+  min-width: 0;
+}
+
+.guideline-video-label {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 12px;
+
+  border-radius: 999px;
+  border: 1px solid var(--gold-100);
+  background: var(--gold-50);
+  color: var(--gold-700);
+
+  font-size: .84rem;
+  font-weight: 700;
+}
+
+.guideline-video-copy h3 {
+  margin-bottom: 10px;
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+
+.guideline-video-copy p {
+  color: var(--muted);
+  font-size: .98rem;
+  line-height: 1.85;
+}
+
+.guideline-video-youtube {
+  margin-top: 18px;
+}
+
+/* Desktop Layout */
+
+@media (min-width: 640px) {
+  .guideline-video-card {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(240px, 280px);
+
+    gap: 28px;
+    padding: 28px;
+  }
+
+  .guideline-video-copy {
+    padding: 0 4px;
+  }
+}
+
+/* Mobile Layout */
+
+@media (max-width: 639px) {
+  .guideline-video-copy {
+    text-align: center;
+  }
+
+  .guideline-video-youtube {
+    width: 100%;
+  }
+}
+
  
 </style>
 <!-- CSS SECTION END -->
@@ -1517,19 +1611,53 @@ body.motion-preview .nextCard:disabled{
 </section>
 <!-- WEEKLY AMAL TRACKER END -->
 
+
 <!-- GUIDELINE SECTION START -->
 <section class="section" id="guideline">
   <div class="container narrow">
-    <div class="section-head"><h2>গাইডলাইন</h2></div>
-    <div class="card"><ol class="support-steps">
-      <li>প্রতিদিন নির্ধারিত সময়ে (সন্ধ্যা ৬টা থেকে রাত ১২টা পর্যন্ত) আমলশিট পূরণ করুন। নির্ধারিত সময়ের বাইরে জমা দেওয়া যাবে না।</li>
-      <li>ধাপে ধাপে প্রাথমিক তথ্য, পাঁচ ওয়াক্ত সালাত ও অন্যান্য আমল পূরণ করুন।</li>
-      <li>প্রতিটি প্রয়োজনীয় প্রশ্নের উত্তর দিন। কোন প্রশ্ন এড়িয়ে যাবেন না।</li>
-      <li>কোনো আমল ছুটে গেলে বা কারণ লেখার ঘর এলে সঠিক কারণ লিখুন।</li>
-      <li>নিজের সঠিক মোবাইল নম্বর দিন। ভুল নম্বর দিবেন না।</li>
-      <li>প্রতিদিন একই মোবাইল নম্বর ব্যবহার করুন।</li>
-      <li>সব তথ্য যাচাই করে ‘জমা দিন’ বাটনে ক্লিক করুন।</li>
-      <li>সফলতার বার্তা দেখলে বুঝবেন আপনার আমলশিট জমা হয়েছে। জমা না হলে দায়িত্বশীলদের সঙ্গে যোগাযোগ করুন।</li></ol></div>
+
+    <div class="section-head">
+      <h2>গাইডলাইন</h2>
+      <p>আমলশিট পূরণের নিয়ম ও সম্পূর্ণ প্রক্রিয়া জানতে নিচের নির্দেশনামূলক ভিডিওটি দেখুন।</p>
+    </div>
+
+    <div class="card guideline-video-card">
+
+      <div class="guideline-video-frame">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/B0iCbucyHmc?rel=0"
+          title="আমলশিট পূরণের নির্দেশনামূলক ভিডিও"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="guideline-video-copy">
+
+        <span class="guideline-video-label">
+          নির্দেশনামূলক ভিডিও
+        </span>
+
+        <h3>আমলশিট কীভাবে পূরণ করবেন?</h3>
+
+        <p>
+          আমলশিট পূরণের নিয়ম, ধাপ এবং প্রয়োজনীয় নির্দেশনা ভালোভাবে বুঝতে
+          ভিডিওটি দেখুন। জাযাকুমুল্লাহু খাইরান।
+        </p>
+
+        <a
+          class="btn btn-primary btn-lg guideline-video-youtube"
+          href="https://youtu.be/B0iCbucyHmc"
+          target="_blank"
+          rel="noopener noreferrer">
+          YouTube-এ দেখুন
+        </a>
+
+      </div>
+
+    </div>
   </div>
 </section>
 <!-- GUIDELINE SECTION END -->
