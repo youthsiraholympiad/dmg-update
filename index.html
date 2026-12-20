@@ -1571,34 +1571,21 @@ body.motion-preview .nextCard:disabled{
               <span class="step-tag">ধাপ ১</span>
               <div class="field" id="fld-name"><label class="label" for="f_name">নাম<span class="req">*</span></label>
                 <input class="input" id="f_name" type="text" maxlength="80" autocomplete="name" placeholder="আপনার পূর্ণ নাম লিখুন"><p class="field-error"></p></div>
-              <div class="field" id="fld-mobile"><label class="label" for="f_mobile">মোবাইল নম্বর<span class="req">*</span></label>
-               
-<div class="field" id="fld-pin">
-  <label class="label" for="f_pin">
-    চার সংখ্যার PIN<span class="req">*</span>
-  </label>
-
-  <input
-    class="input"
-    id="f_pin"
-    type="password"
-    inputmode="numeric"
-    maxlength="4"
-    pattern="[0-9]{4}"
-    autocomplete="off"
-    placeholder="আপনার ৪ সংখ্যার PIN"
-  >
-
-  <span class="hint">
-    প্রতিবার প্রবেশের সময় PIN দিতে হবে। নিরাপত্তার জন্য এটি ব্রাউজারে সেভ হবে না।
-  </span>
-
-  <p class="field-error"></p>
-</div>
-                <input class="input" id="f_mobile" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="01XXXXXXXXX"><span class="hint">১১ ডিজিটের নম্বর দিন (ইংরেজি বা বাংলা সংখ্যা)।</span><p class="field-error"></p></div>
+              <div class="field" id="fld-mobile">
+                <label class="label" for="f_mobile">মোবাইল নম্বর<span class="req">*</span></label>
+                <input class="input" id="f_mobile" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="01XXXXXXXXX">
+                <span class="hint">১১ ডিজিটের নম্বর দিন (ইংরেজি বা বাংলা সংখ্যা)।</span>
+                <p class="field-error"></p>
+              </div>
+              <div class="field" id="fld-pin">
+                <label class="label" for="f_pin">চার সংখ্যার পিন<span class="req">*</span></label>
+                <input class="input" id="f_pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="আপনার পিন লিখুন">
+                <span class="hint">আমলট্রাকার পূরণের জন্য আপনার সংরক্ষিত পিনটি ব্যাবহার করুণ</span>
+                <p class="field-error"></p>
+              </div>
               <div class="field"><span class="label">আজকের তারিখ</span>
                 <div class="input" id="dateView" style="display:flex;align-items:center;background:var(--bg-soft)" aria-live="polite">…</div>
-                <span class="hint">তারিখ স্বয়ংক্রিয়ভাবে ঢাকা সময় অনুযায়ী নির্ধারিত হয়; পরিবর্তন করা যায় না।</span></div>
+                <span class="hint">তারিখ স্বয়ংক্রিয়ভাবে অনুযায়ী নির্ধারিত হয়; পরিবর্তন করা যায় না।</span></div>
             </div>
             <div class="step-panel" data-step="1"><span class="step-tag">ধাপ ২ — পাঁচ ওয়াক্ত সালাত</span><div id="cards1"></div></div>
             <div class="step-panel" data-step="2"><span class="step-tag">ধাপ ৩ — অন্যান্য আমল</span><div id="cards2"></div></div>
@@ -2207,36 +2194,59 @@ restoreDailyIdentity();
 function validate(n){
   var bad=[];
 
-if(n===0){
-  var nm=$("#f_name").value.replace(/\s+/g," ").trim();
-  var pin=normPin($("#f_pin").value);
+  if(n===0){
+    var nm=$("#f_name").value.replace(/\s+/g," ").trim();
+    var pin=normPin($("#f_pin").value);
+    var f1=$("#fld-name"), f2=$("#fld-mobile"), f3=$("#fld-pin");
 
-  var f1=$("#fld-name");
-  var f2=$("#fld-mobile");
-  var f3=$("#fld-pin");
+    clearErr(f1);
+    clearErr(f2);
+    clearErr(f3);
 
-  clearErr(f1);
-  clearErr(f2);
-  clearErr(f3);
+    if(!nm){
+      setErr(f1,"এই তথ্যটি পূরণ করুন।");
+      bad.push(f1);
+    }
 
-  if(!nm){
-    setErr(f1,"এই তথ্যটি পূরণ করুন।");
-    bad.push(f1);
+    if(!normMobile($("#f_mobile").value)){
+      setErr(
+        f2,
+        $("#f_mobile").value.trim()
+          ? "১১ ডিজিটের সঠিক মোবাইল নম্বর দিন।"
+          : "এই তথ্যটি পূরণ করুন।"
+      );
+      bad.push(f2);
+    }
+
+    if(!/^\d{4}$/.test(pin)){
+      setErr(f3,"চার সংখ্যার PIN দিন।");
+      bad.push(f3);
+    }
+
+    return bad;
   }
 
-  if(!normMobile($("#f_mobile").value)){
-    setErr(
-      f2,
-      $("#f_mobile").value.trim()
-        ? "১১ ডিজিটের সঠিক মোবাইল নম্বর দিন।"
-        : "এই তথ্যটি পূরণ করুন।"
-    );
-    bad.push(f2);
-  }
+  if(n!==1 && n!==2) return bad;
 
-  if(!/^\d{4}$/.test(pin)){
-    setErr(f3,"চার সংখ্যার PIN দিন।");
-    bad.push(f3);
+  var first = n===1 ? 0 : PRAYER_COUNT;
+  var last = n===1 ? PRAYER_COUNT : CARDS.length;
+
+  for(var i=first;i<last;i++){
+    CARDS[i].qs.forEach(function(q){
+      var field=$('[data-id="'+q.id+'"]');
+      if(!vis(q)){
+        if(field) clearErr(field);
+        return;
+      }
+      if(!qOk(q)){
+        if(field){
+          setErr(field,"এই প্রশ্নটির উত্তর দিন।");
+          bad.push(field);
+        }
+      }else if(field){
+        clearErr(field);
+      }
+    });
   }
 
   return bad;
@@ -2430,42 +2440,45 @@ $("#nextBtn").addEventListener("click",function(){
   if(step<2)show(step+1);else submit();
 });
 function verifyMobile(){
-  busy=true;sync();$("#nextBtn").textContent="যাচাই হচ্ছে…";
+  busy=true;
+  sync();
+  $("#nextBtn").textContent="যাচাই হচ্ছে…";
+
   api("POST","",{
-  action:"verify",
-  mobile:$("#f_mobile").value,
-  pin:normPin($("#f_pin").value)
-},20000).then(function(r){
+    action:"verify",
+    mobile:$("#f_mobile").value,
+    pin:normPin($("#f_pin").value)
+  },20000).then(function(r){
     busy=false;
-    if(r&&r.ok&&r.authorized){show(1);return}
+
+    if(r && r.ok && r.authorized){
+      show(1);
+      return;
+    }
+
     sync();
 
-var pinCodes = [
-  "PIN_INVALID",
-  "PIN_NOT_SET",
-  "PIN_WRONG",
-  "PIN_LOCKED"
-];
+    var pinCodes=["PIN_INVALID","PIN_NOT_SET","PIN_WRONG","PIN_LOCKED"];
+    var isPinError=!!(r && pinCodes.indexOf(r.code)>=0);
+    var field=isPinError ? $("#fld-pin") : $("#fld-mobile");
+    var message=(r && r.message) || (
+      r && r.code==="NOT_AUTHORIZED"
+        ? "এই মোবাইল নম্বরটি অনুমোদিত নয়। দায়িত্বশীলের সঙ্গে যোগাযোগ করুন।"
+        : "আপনার দেওয়া তথ্য যাচাই করা যায়নি। আবার চেষ্টা করুন।"
+    );
 
-var f = pinCodes.indexOf(r && r.code) >= 0
-  ? $("#fld-pin")
-  : $("#fld-mobile");
+    setErr(field,message);
+    alertMsg(message);
+    focusBad(field);
 
-var message =
-  (r && (r.code === "NOT_AUTHORIZED" || r.authorized === false))
-  ? "দুঃখিত! আপনি আমাদের অনুমোদিত ব্যবহারকারী নন। আমলশিট পূরণের জন্য অনুগ্রহ করে আমাদের দায়িত্বশীলদের সঙ্গে যোগাযোগ করুন।"
-  : "আপনার দেওয়া তথ্য যাচাই করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।";
-
-setErr(f, message);
-
-alertMsg(
-  "আপনি আমাদের অনুমোদিত ব্যবহারকারী না হলে আমলশিট পূরণ করতে পারবেন না।"
-);
-
-focusBad(f);
   },function(err){
-    busy=false;sync();
-    alertMsg(err&&err.code==="NO_URL"?"সার্ভারের ঠিকানা (Web App URL) এখনও সেট করা হয়নি।":"সার্ভারের সাথে যোগাযোগ করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।");
+    busy=false;
+    sync();
+    alertMsg(
+      err && err.code==="NO_URL"
+        ? "সার্ভারের ঠিকানা (Web App URL) এখনও সেট করা হয়নি।"
+        : "সার্ভারের সাথে যোগাযোগ করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।"
+    );
   });
 }
 
@@ -2570,46 +2583,65 @@ function recover(n){
   });
 }
 function done(r){
-  $("#loader").classList.remove("open");busy=false;
-  if(r&&r.ok&&r.status==="success"){
-PIN_INVALID:(r&&r.message)||"চার সংখ্যার PIN দিন।",
-PIN_NOT_SET:(r&&r.message)||"এই নম্বরের PIN সেট করা নেই।",
-PIN_WRONG:(r&&r.message)||"PIN সঠিক নয়।",
-PIN_LOCKED:(r&&r.message)||"১৫ মিনিট পরে আবার চেষ্টা করুন।"
+  $("#loader").classList.remove("open");
+  busy=false;
 
-  // Daily Submission সফল হওয়ার পর পরিচয় সংরক্ষণ
-   saveDailyIdentity();
-   var identity = {
-    name: $("#f_name").value.replace(/\s+/g," ").trim(),
-    mobile: normMobile($("#f_mobile").value),
-    date: r.date
+  if(r && r.ok && r.status==="success"){
+    // PIN সফল ব্যবহারের পর ফিল্ড খালি; PIN কোনো storage-এ রাখা হয় না।
+    $("#f_pin").value="";
+    clearErr($("#fld-pin"));
+
+    saveDailyIdentity();
+    var identity={
+      name:$("#f_name").value.replace(/\s+/g," ").trim(),
+      mobile:normMobile($("#f_mobile").value),
+      date:r.date
+    };
+
+    window.__dailyAmalIdentity=identity;
+
+    try{
+      sessionStorage.setItem("dailyAmalIdentity",JSON.stringify(identity));
+    }catch(e){}
+
+    document.dispatchEvent(new Event("dailyAmalSubmitted"));
+
+    rid=null;
+    $("#okDate").textContent="জমার তারিখ: "+bnDate(r.date);
+    openM("okModal");
+    return;
+  }
+
+  var code=r && r.code;
+  var message=(r && r.message) || "দুঃখিত! আপনার আমলশিট জমা হয়নি। তথ্য সংরক্ষণ নিশ্চিত করা যায়নি। আবার চেষ্টা করুন।";
+  var pinCodes=["PIN_INVALID","PIN_NOT_SET","PIN_WRONG","PIN_LOCKED"];
+
+  if(pinCodes.indexOf(code)>=0){
+    rid=null;
+    show(0,true);
+    $("#f_pin").value="";
+    setErr($("#fld-pin"),message);
+  }else if(code==="DUPLICATE" || code==="CLOSED" || code==="INVALID" || code==="NOT_AUTHORIZED" || code==="INACTIVE"){
+    rid=null;
+  }
+
+  var messages={
+    DUPLICATE:"আপনি আজকের আমলশিট ইতোমধ্যে জমা দিয়েছেন। আগামী দিন আবার নতুন আমলশিট জমা দিতে পারবেন।",
+    CLOSED:(r && r.message) || "ফর্ম এখন বন্ধ আছে।",
+    NOT_AUTHORIZED:(r && r.message) || "এই মোবাইল নম্বরটি অনুমোদিত নয়।",
+    INACTIVE:(r && r.message) || "এই মোবাইল নম্বরটি সক্রিয় নয়।",
+    INVALID:(r && r.message) || "তথ্য সঠিক নয়। অনুগ্রহ করে যাচাই করে আবার চেষ্টা করুন।",
+    PIN_INVALID:(r && r.message) || "চার সংখ্যার PIN দিন।",
+    PIN_NOT_SET:(r && r.message) || "এই নম্বরের PIN সেট করা নেই।",
+    PIN_WRONG:(r && r.message) || "PIN সঠিক নয়।",
+    PIN_LOCKED:(r && r.message) || "১৫ মিনিট পরে আবার চেষ্টা করুন।"
   };
 
-  window.__dailyAmalIdentity = identity;
-
-  try {
-    sessionStorage.setItem(
-      "dailyAmalIdentity",
-      JSON.stringify(identity)
-    );
-  } catch(e) {}
-
-  // Weekly Section-কে জানানো যে Daily Submission সফল
-  document.dispatchEvent(new Event("dailyAmalSubmitted"));
-
-  rid = null;
-  $("#okDate").textContent = "জমার তারিখ: " + bnDate(r.date);
-  openM("okModal");
-  return;
-}
-  var msg={DUPLICATE:"আপনি আজকের আমলশিট ইতোমধ্যে জমা দিয়েছেন। আগামী দিন আবার নতুন আমলশিট জমা দিতে পারবেন।",
-    CLOSED:(r&&r.message)||"ফর্ম এখন বন্ধ আছে।",NOT_AUTHORIZED:(r&&r.message)||"এই মোবাইল নম্বরটি অনুমোদিত নয়।",INACTIVE:(r&&r.message)||"এই মোবাইল নম্বরটি সক্রিয় নয়।",INVALID:(r&&r.message)||"তথ্য সঠিক নয়। অনুগ্রহ করে যাচাই করে আবার চেষ্টা করুন।"}[r&&r.code];
-  if(r&&(r.code==="DUPLICATE"||r.code==="CLOSED"||r.code==="INVALID"||r.code==="NOT_AUTHORIZED"||r.code==="INACTIVE"))rid=null;
-  fail(msg||"দুঃখিত! আপনার আমলশিট জমা হয়নি। আপনার তথ্য সংরক্ষিত হয়েছে বলে নিশ্চিত হওয়া যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",r&&r.code);
+  fail(messages[code] || message,code);
 }
 function fail(msg,code){
   $("#loader").classList.remove("open");busy=false;sync();
-  $("#errMsg").textContent=msg;$("#retryBtn").hidden=(code==="DUPLICATE"||code==="CLOSED"||code==="NOT_AUTHORIZED"||code==="INACTIVE");
+  $("#errMsg").textContent=msg;$("#retryBtn").hidden=(code==="DUPLICATE"||code==="CLOSED"||code==="NOT_AUTHORIZED"||code==="INACTIVE"||code==="PIN_INVALID"||code==="PIN_NOT_SET"||code==="PIN_WRONG"||code==="PIN_LOCKED");
   openM("errModal");
 }
 $("#retryBtn").addEventListener("click",function(){closeM();submit()});
@@ -2619,6 +2651,7 @@ function resetForm(){
   $$("#amalForm textarea").forEach(function(x){x.value=""});
   $$("#amalForm input[data-u]").forEach(function(x){x.value=""});
   $$("#amalForm select[data-u-unit-for]").forEach(function(x){x.selectedIndex=0});
+  $("#f_pin").value="";
   restoreDailyIdentity();
   $$("#amalForm .acard-h").forEach(function(h){h.setAttribute("aria-expanded","false")});$$("#amalForm .acard-b").forEach(function(b){b.hidden=true});
   $$("#amalForm .field").forEach(clearErr);
