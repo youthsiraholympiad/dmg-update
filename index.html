@@ -1572,6 +1572,29 @@ body.motion-preview .nextCard:disabled{
               <div class="field" id="fld-name"><label class="label" for="f_name">নাম<span class="req">*</span></label>
                 <input class="input" id="f_name" type="text" maxlength="80" autocomplete="name" placeholder="আপনার পূর্ণ নাম লিখুন"><p class="field-error"></p></div>
               <div class="field" id="fld-mobile"><label class="label" for="f_mobile">মোবাইল নম্বর<span class="req">*</span></label>
+               
+<div class="field" id="fld-pin">
+  <label class="label" for="f_pin">
+    চার সংখ্যার PIN<span class="req">*</span>
+  </label>
+
+  <input
+    class="input"
+    id="f_pin"
+    type="password"
+    inputmode="numeric"
+    maxlength="4"
+    pattern="[0-9]{4}"
+    autocomplete="off"
+    placeholder="আপনার ৪ সংখ্যার PIN"
+  >
+
+  <span class="hint">
+    প্রতিবার প্রবেশের সময় PIN দিতে হবে। নিরাপত্তার জন্য এটি ব্রাউজারে সেভ হবে না।
+  </span>
+
+  <p class="field-error"></p>
+</div>
                 <input class="input" id="f_mobile" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="01XXXXXXXXX"><span class="hint">১১ ডিজিটের নম্বর দিন (ইংরেজি বা বাংলা সংখ্যা)।</span><p class="field-error"></p></div>
               <div class="field"><span class="label">আজকের তারিখ</span>
                 <div class="input" id="dateView" style="display:flex;align-items:center;background:var(--bg-soft)" aria-live="polite">…</div>
@@ -2101,6 +2124,16 @@ function normMobile(v){
   return /^01[3-9]\d{8}$/.test(v)?v:"";
 }
  
+function normPin(v) {
+  return String(v || "")
+    .replace(/[০-৯]/g, function(d) {
+      return BN.indexOf(d);
+    })
+    .replace(/[^\d]/g, "")
+    .slice(0, 4);
+}
+
+ 
 /* ===== ব্রাউজারে ব্যবহারকারীর নাম ও মোবাইল নম্বর সংরক্ষণ ===== */
 
 const IDENTITY_STORAGE_KEY = "dailyAmalSavedIdentity";
@@ -2159,37 +2192,53 @@ document.getElementById("f_mobile").addEventListener(
 );
 
 // ওয়েবসাইট চালু হলেই আগের তথ্য ফিরিয়ে আনা
+ 
+document.getElementById("f_pin").addEventListener(
+  "input",
+  function() {
+    this.value = normPin(this.value);
+    clearErr(document.getElementById("fld-pin"));
+  }
+);
 restoreDailyIdentity();
 
 /* ===== IDENTITY STORAGE END ===== */
 
 function validate(n){
   var bad=[];
-  if(n===0){
-    var nm=$("#f_name").value.replace(/\s+/g," ").trim(),f1=$("#fld-name"),f2=$("#fld-mobile");
-    clearErr(f1);clearErr(f2);
-    if(!nm){setErr(f1,"এই তথ্যটি পূরণ করুন।");bad.push(f1)}
-    if(!normMobile($("#f_mobile").value)){setErr(f2,$("#f_mobile").value.trim()?"১১ ডিজিটের সঠিক মোবাইল নম্বর দিন।":"এই তথ্যটি পূরণ করুন।");bad.push(f2)}
-    return bad;
+
+if(n===0){
+  var nm=$("#f_name").value.replace(/\s+/g," ").trim();
+  var pin=normPin($("#f_pin").value);
+
+  var f1=$("#fld-name");
+  var f2=$("#fld-mobile");
+  var f3=$("#fld-pin");
+
+  clearErr(f1);
+  clearErr(f2);
+  clearErr(f3);
+
+  if(!nm){
+    setErr(f1,"এই তথ্যটি পূরণ করুন।");
+    bad.push(f1);
   }
-  var from=n===1?0:PRAYER_COUNT,to=n===1?PRAYER_COUNT:CARDS.length;
-  for(var i=from;i<to;i++)CARDS[i].qs.forEach(function(q){
-    if(qOk(q))return;
-    var el=$('[data-id="'+q.id+'"]');
-    var msg;
-    if(q.u && A[q.u] && !customAnswerValid(q,A[q.u])){
-      msg = q.uMode === "duration"
-        ? "সর্বনিম্ন ৩০ মিনিট লিখুন (অথবা ০.৫ ঘণ্টা)।"
-        : "সর্বনিম্ন ১০০ বার লিখুন।";
-    }else if(q.u){
-      msg = "একটি অপশন নির্বাচন করুন অথবা নিজের সংখ্যা লিখুন।";
-    }else{
-      msg = (q.t==="r"||q.t==="c")
-        ? "এই প্রশ্নের উত্তর নির্বাচন করুন।"
-        : "অনুগ্রহ করে এই প্রশ্নের উত্তর লিখুন।";
-    }
-    setErr(el,msg);bad.push(el);
-  });
+
+  if(!normMobile($("#f_mobile").value)){
+    setErr(
+      f2,
+      $("#f_mobile").value.trim()
+        ? "১১ ডিজিটের সঠিক মোবাইল নম্বর দিন।"
+        : "এই তথ্যটি পূরণ করুন।"
+    );
+    bad.push(f2);
+  }
+
+  if(!/^\d{4}$/.test(pin)){
+    setErr(f3,"চার সংখ্যার PIN দিন।");
+    bad.push(f3);
+  }
+
   return bad;
 }
 function focusBad(el){
@@ -2382,12 +2431,25 @@ $("#nextBtn").addEventListener("click",function(){
 });
 function verifyMobile(){
   busy=true;sync();$("#nextBtn").textContent="যাচাই হচ্ছে…";
-  api("POST","",{action:"verify",mobile:$("#f_mobile").value},20000).then(function(r){
+  api("POST","",{
+  action:"verify",
+  mobile:$("#f_mobile").value,
+  pin:normPin($("#f_pin").value)
+},20000).then(function(r){
     busy=false;
     if(r&&r.ok&&r.authorized){show(1);return}
     sync();
 
-var f = $("#fld-mobile");
+var pinCodes = [
+  "PIN_INVALID",
+  "PIN_NOT_SET",
+  "PIN_WRONG",
+  "PIN_LOCKED"
+];
+
+var f = pinCodes.indexOf(r && r.code) >= 0
+  ? $("#fld-pin")
+  : $("#fld-mobile");
 
 var message =
   (r && (r.code === "NOT_AUTHORIZED" || r.authorized === false))
@@ -2482,7 +2544,14 @@ function applyInfo(){
 function submit(){
   if(busy)return;busy=true;sync();rid=rid||("r"+Date.now().toString(36)+Math.random().toString(36).slice(2,10));
   $("#loader").classList.add("open");
-  var body={action:"submit",requestId:rid,name:$("#f_name").value.replace(/\s+/g," ").trim(),mobile:$("#f_mobile").value,answers:{}};
+  var body={
+  action:"submit",
+  requestId:rid,
+  name:$("#f_name").value.replace(/\s+/g," ").trim(),
+  mobile:$("#f_mobile").value,
+  pin:normPin($("#f_pin").value),
+  answers:{}
+};
   CARDS.forEach(function(c){c.qs.forEach(function(q){if(vis(q)&&A[q.id])body.answers[q.id]=A[q.id];if(vis(q)&&q.u&&A[q.u])body.answers[q.u]=A[q.u]})});
   api("POST","",body).then(done,function(err){
     if(err&&err.code==="NO_URL")return fail("সার্ভারের ঠিকানা (Web App URL) এখনও সেট করা হয়নি।");
@@ -2503,6 +2572,10 @@ function recover(n){
 function done(r){
   $("#loader").classList.remove("open");busy=false;
   if(r&&r.ok&&r.status==="success"){
+PIN_INVALID:(r&&r.message)||"চার সংখ্যার PIN দিন।",
+PIN_NOT_SET:(r&&r.message)||"এই নম্বরের PIN সেট করা নেই।",
+PIN_WRONG:(r&&r.message)||"PIN সঠিক নয়।",
+PIN_LOCKED:(r&&r.message)||"১৫ মিনিট পরে আবার চেষ্টা করুন।"
 
   // Daily Submission সফল হওয়ার পর পরিচয় সংরক্ষণ
    saveDailyIdentity();
