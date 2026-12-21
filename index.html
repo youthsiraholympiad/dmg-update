@@ -1490,6 +1490,12 @@ body.motion-preview .nextCard:disabled{
 }
 
  
+
+/* Weekly navigation: Friday has Previous + Next + Submit; Monday has no Next */
+.wk-actions{flex-wrap:wrap}
+.wk-actions .wk-back{flex:1 1 110px;min-width:0}
+.wk-actions .wk-next,
+.wk-actions .wk-submit{flex:1 1 110px;min-width:0}
 </style>
 <!-- CSS SECTION END -->
 </head>
@@ -1578,14 +1584,14 @@ body.motion-preview .nextCard:disabled{
                 <p class="field-error"></p>
               </div>
               <div class="field" id="fld-pin">
-                <label class="label" for="f_pin">চার সংখ্যার পিন<span class="req">*</span></label>
-                <input class="input" id="f_pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="আপনার পিন লিখুন">
-                <span class="hint">আমলট্রাকার পূরণের জন্য আপনার সংরক্ষিত পিনটি ব্যাবহার করুণ</span>
+                <label class="label" for="f_pin">চার সংখ্যার PIN<span class="req">*</span></label>
+                <input class="input" id="f_pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="আপনার ৪ সংখ্যার PIN">
+                <span class="hint">প্রতিবার প্রবেশের সময় PIN দিতে হবে। এটি ব্রাউজারে সংরক্ষণ করা হবে না।</span>
                 <p class="field-error"></p>
               </div>
               <div class="field"><span class="label">আজকের তারিখ</span>
                 <div class="input" id="dateView" style="display:flex;align-items:center;background:var(--bg-soft)" aria-live="polite">…</div>
-                <span class="hint">তারিখ স্বয়ংক্রিয়ভাবে অনুযায়ী নির্ধারিত হয়; পরিবর্তন করা যায় না।</span></div>
+                <span class="hint">তারিখ স্বয়ংক্রিয়ভাবে ঢাকা সময় অনুযায়ী নির্ধারিত হয়; পরিবর্তন করা যায় না।</span></div>
             </div>
             <div class="step-panel" data-step="1"><span class="step-tag">ধাপ ২ — পাঁচ ওয়াক্ত সালাত</span><div id="cards1"></div></div>
             <div class="step-panel" data-step="2"><span class="step-tag">ধাপ ৩ — অন্যান্য আমল</span><div id="cards2"></div></div>
@@ -1772,8 +1778,12 @@ const PRAYERS=[
 ];
 /* t: r=রেডিও, c=চেকবক্স (একাধিক নির্বাচন, কমপক্ষে ১টি), x=বাধ্যতামূলক কারণ-ঘর (শিরোনাম শুধু placeholder), o=ঐচ্ছিক লেখার ঘর (শিরোনাম উপরে) */
 const OTHERS=[
- {title:"সালাতে ধীরস্থিরতা",qs:[
-  {id:214719995,t:"r",l:"সালাতে তাড়াহুড়ো না করে কি ধীরস্থিরতা বজায় রেখেছি",o:["আলহামদুলিল্লাহ, আমি সন্তুষ্ট","আফোয়ান, তবে আমি আরো ধীরস্থিরতা বজায় রাখার চেষ্টা করবো ইনশাআল্লাহ"]}]},
+ {title:"সালাতে খুশু-খুজু বজায় রেখেছি",qs:[
+  {id:214719995,t:"r",l:"সালাতে খুশু-খুজু বজায় রেখেছি",o:[
+    "আলহামদুলিল্লাহ, রেখেছি",
+    "আফোয়ান, কিছুটা রেখেছি",
+    "আফোয়ান, আমি চেষ্টা করব, ইনশাআল্লাহ"
+  ]}]},
   {title:"দেখে দেখে কুরআন তিলওয়াত",qs:[
   {id:639956102,t:"r",l:"দেখে দেখে কুরআন তিলওয়াত",o:["আলহামদুলিল্লাহ, করেছি।","আফোয়ান, আমল ছুটে গেছে"]},
   {
@@ -1810,10 +1820,16 @@ const OTHERS=[
   o:O_CNT,
   s:a=>a[780705687]==="আলহামদুলিল্লাহ, পড়েছি"
 }]},
- {title:"দুরুদ পড়া",qs:[
-  {id:562601658,t:"r",l:"প্রতিদিন কমপক্ষে ১০০ বার দুরুদ পড়েছি",o:["আলহামদুলিল্লাহ, পড়েছি","আফোয়ান, আমল ছুটে গেছে"]}]},
+ {title:"দুরুদ পড়েছি",qs:[
+  {id:562601658,t:"r",l:"দুরুদ পড়েছি",o:["আলহামদুলিল্লাহ, পড়েছি","আফোয়ান, আমল ছুটে গেছে"]},
+  {id:725348744,u:1574789841,uMode:"count",min:100,t:"r",l:"আলহামদুলিল্লাহ, পড়েছি",o:O_CNT,s:a=>a[562601658]==="আলহামদুলিল্লাহ, পড়েছি"}
+ ]},
  {title:"দাওয়াত দেওয়া",qs:[
   {id:370865213,t:"r",l:"প্রতিদিন কমপক্ষে একজনকে দাওয়াত দিয়েছি",o:["আলহামদুলিল্লাহ, দিয়েছি","আফোয়ান, আমল ছুটে গেছে"]}]},
+ {title:"সূরা মূলক",qs:[
+  {id:355901923,t:"r",l:"সূরা মূলক সম্পূর্ণ পড়েছি",o:["আলহামদুলিল্লাহ, পড়েছি","আফোয়ান, আমল ছুটে গেছে"]}]},
+ {title:"শেষ রাতের কিয়ামুল লাইল",qs:[
+  {id:1955661113,t:"r",l:"শেষ রাতে কিয়ামুল লাইল আদায় করেছি",o:["আলহামদুলিল্লাহ, পড়েছি","আফোয়ান, আগামীকাল পড়বো ইনশাআল্লাহ"]}]},
  {title:"প্রতি ওয়াক্তের সালাতের পূর্বে মিসওয়াক",qs:[
   {id:202779755,t:"r",l:"প্রতি ওয়াক্তের সালাতের পূর্বে মিসওয়াক",o:["আলহামদুলিল্লাহ, করেছি","আফোয়ান, কোন ওয়াক্তেই করতে পারিনি"]},
   {id:119842117,t:"c",l:"আলহামদুলিল্লাহ, করেছি",o:O_WAQT,s:a=>a[202779755]==="আলহামদুলিল্লাহ, করেছি"}]}
@@ -1900,11 +1916,12 @@ const W_CARDS={
   k:"kahfPages",
   t:"x",
   lab:true,
-  max:100,
+  maxDigits:2,
   numericOnly:true,
   minValue:1,
-  suffix:"পৃষ্ঠা",
-  l:"সূরা কাহাফ কত পৃষ্ঠা পড়েছেন?",
+  maxValue:12,
+  suffix:"পাতা",
+  l:"সূরা কাহাফ কত পাতা পড়েছেন?",
   s:a=>a.kahf===W_KAHF[1]
 }]},
   {title:"জুমার খুতবা",qs:[
@@ -2657,30 +2674,13 @@ function resetForm(){
   $$("#amalForm .field").forEach(clearErr);
   show(0,true);loadInfo();
 }
- // Weekly থেকে Daily-এর ফজরের সালাতের অংশে যাওয়া
+ // Weekly শুক্রবারের Previous থেকে Daily-এর প্রথম (প্রাথমিক তথ্য) ধাপে ফেরা
 window.openDailyPrayerSection = function(){
 
   closeM();
 
-  // Daily-এর দ্বিতীয় ধাপ: পাঁচ ওয়াক্ত সালাত
-  show(1,true);
-
-  // প্রথম কার্ড হচ্ছে ফজরের সালাত
-  var firstCard = $("#cards1 .acard");
-
-  if(firstCard){
-
-    var header = $(".acard-h",firstCard);
-    var body = $(".acard-b",firstCard);
-
-    if(header && !header.disabled){
-
-      header.setAttribute("aria-expanded","true");
-      body.hidden = false;
-
-    }
-
-  }
+  // Daily-এর প্রথম ধাপ: নাম, মোবাইল, PIN ও তারিখ
+  show(0,true);
 
   $("#registration").scrollIntoView({
     behavior:"smooth",
@@ -2738,6 +2738,7 @@ if(q.numericOnly){
       'autocomplete="off" '+
       'data-numeric-only="true" '+
       'data-suffix="'+esc(q.suffix)+'" '+
+      'maxlength="'+(q.maxDigits||7)+'" '+
       'placeholder="শুধু সংখ্যা লিখুন">'+
 
       '<span class="number-suffix">'+
@@ -2787,6 +2788,10 @@ function panelHtml(s,i){
         'পূর্ববর্তী'+
       '</button>'+
 
+      (s === "FRIDAY" ?
+        '<button class="btn btn-primary wk-next" type="button">পরবর্তী</button>' :
+        '')+
+
       '<button class="btn btn-primary wk-submit" type="button" hidden>'+
         'জমা দিন'+
       '</button>'+
@@ -2826,7 +2831,11 @@ function qOk(s,q){
 
   if(q.numericOnly){
 
-    var m=/^([0-9০-৯]+)\s+পৃষ্ঠা$/.exec(
+    var pagePattern = new RegExp(
+      "^([0-9০-৯]+)\\s+" + q.suffix + "$"
+    );
+
+    var m = pagePattern.exec(
       String(A[q.k] || "")
     );
 
@@ -2838,7 +2847,9 @@ function qOk(s,q){
       })
     );
 
-    return Number.isSafeInteger(n) && n>=q.minValue;
+    return Number.isSafeInteger(n) &&
+      n >= q.minValue &&
+      n <= q.maxValue;
 
   }
 
@@ -3010,7 +3021,9 @@ $("#wkPanels").addEventListener("input",function(e){
     if(e.target.dataset &&
        e.target.dataset.numericOnly==="true"){
 
-      var raw=e.target.value.replace(/[^0-9০-৯]/g,"");
+      var raw=e.target.value
+        .replace(/[^0-9০-৯]/g,"")
+        .slice(0, e.target.maxLength > 0 ? e.target.maxLength : 7);
 
       e.target.value=raw;
 
@@ -3119,6 +3132,25 @@ $("#wkPanels").addEventListener("click",function(e){
 
   return;
 }
+  if(e.target.closest(".wk-next")){
+    if(wbusy) return;
+
+    chosen=true;
+    showStep(1);
+
+    if(info && info.sessions &&
+       info.sessions.MONDAY && info.sessions.MONDAY.open){
+      verify("MONDAY");
+    }
+
+    $("#wkCard").scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+
+    return;
+  }
+
   if(e.target.closest(".wk-submit")){trySubmit(s)}
 });
 $("#wkPanels").addEventListener("submit",function(e){e.preventDefault()});
@@ -3317,7 +3349,7 @@ function validateAll(s){
 
       }else if(q.numericOnly && A[q.k]){
 
-        msg="কমপক্ষে ১ পৃষ্ঠা লিখুন এবং শুধু সংখ্যা ব্যবহার করুন।";
+        msg="১ থেকে ১২ পাতা লিখুন। শুধু সংখ্যা ব্যবহার করুন।";
 
       }else{
 
